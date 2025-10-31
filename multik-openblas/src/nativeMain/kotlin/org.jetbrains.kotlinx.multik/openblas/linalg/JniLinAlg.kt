@@ -3,7 +3,9 @@ package org.jetbrains.kotlinx.multik.openblas.linalg
 import kotlinx.cinterop.*
 import org.jetbrains.kotlinx.multik.cinterop.*
 import org.jetbrains.kotlinx.multik.ndarray.complex.ComplexDouble
+import org.jetbrains.kotlinx.multik.ndarray.complex.ComplexDoubleArray
 import org.jetbrains.kotlinx.multik.ndarray.complex.ComplexFloat
+import org.jetbrains.kotlinx.multik.ndarray.complex.ComplexFloatArray
 
 @OptIn(ExperimentalForeignApi::class)
 internal actual object JniLinAlg {
@@ -19,8 +21,16 @@ internal actual object JniLinAlg {
         return norm_matrix_float(norm.code.toByte(), m, n, mat.toCValues(), lda)
     }
 
+    actual fun norm(norm: Char, m: Int, n: Int, mat: ComplexFloatArray, lda: Int): Float {
+        TODO()
+    }
+
     actual fun norm(norm: Char, m: Int, n: Int, mat: DoubleArray, lda: Int): Double {
         return norm_matrix_double(norm.code.toByte(), m, n, mat.toCValues(), lda)
+    }
+
+    actual fun norm(norm: Char, m: Int, n: Int, mat: ComplexDoubleArray, lda: Int): Double {
+        TODO()
     }
 
     /**

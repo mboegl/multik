@@ -93,7 +93,19 @@ internal object NativeLinAlgEx : LinAlgEx {
         return JniLinAlg.norm(norm.lapackCode, m, n, array.data.getFloatArray(), mat.strides[0])
     }
 
+    override fun normCF(mat: MultiArray<ComplexFloat, D2>, norm: Norm): Float {
+        val (m, n) = mat.shape
+        val array = if (mat.consistent) mat else mat.deepCopy()
+        return JniLinAlg.norm(norm.lapackCode, m, n, array.data.getFloatArray(), mat.strides[0])
+    }
+
     override fun norm(mat: MultiArray<Double, D2>, norm: Norm): Double {
+        val (m, n) = mat.shape
+        val array = if (mat.consistent) mat else mat.deepCopy()
+        return JniLinAlg.norm(norm.lapackCode, m, n, array.data.getDoubleArray(), mat.strides[0])
+    }
+
+    override fun normCD(mat: MultiArray<ComplexDouble, D2>, norm: Norm): Double {
         val (m, n) = mat.shape
         val array = if (mat.consistent) mat else mat.deepCopy()
         return JniLinAlg.norm(norm.lapackCode, m, n, array.data.getDoubleArray(), mat.strides[0])

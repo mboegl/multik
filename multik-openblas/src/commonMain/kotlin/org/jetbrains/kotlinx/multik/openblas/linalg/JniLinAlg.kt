@@ -5,13 +5,17 @@
 package org.jetbrains.kotlinx.multik.openblas.linalg
 
 import org.jetbrains.kotlinx.multik.ndarray.complex.ComplexDouble
+import org.jetbrains.kotlinx.multik.ndarray.complex.ComplexDoubleArray
 import org.jetbrains.kotlinx.multik.ndarray.complex.ComplexFloat
+import org.jetbrains.kotlinx.multik.ndarray.complex.ComplexFloatArray
 
 internal expect object JniLinAlg {
     fun pow(mat: FloatArray, n: Int, result: FloatArray)
     fun pow(mat: DoubleArray, n: Int, result: DoubleArray)
     fun norm(norm: Char, m: Int, n: Int, mat: FloatArray, lda: Int): Float
+    fun norm(norm: Char, m: Int, n: Int, mat: ComplexFloatArray, lda: Int): Float
     fun norm(norm: Char, m: Int, n: Int, mat: DoubleArray, lda: Int): Double
+    fun norm(norm: Char, m: Int, n: Int, mat: ComplexDoubleArray, lda: Int): Double
 
     /**
      * @param n number of rows and columns of the matrix [mat]

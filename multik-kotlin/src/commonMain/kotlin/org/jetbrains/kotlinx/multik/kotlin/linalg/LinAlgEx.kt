@@ -54,6 +54,14 @@ internal object KELinAlgEx : LinAlgEx {
     }
 
     override fun normF(mat: MultiArray<Float, D2>, norm: Norm): Float {
+        return normFCommon(mat, norm)
+    }
+
+    override fun normCF(mat: MultiArray<ComplexFloat, D2>, norm: Norm): Float {
+        return normFCommon(mat, norm)
+    }
+
+    private fun <T : Any> normFCommon(mat: MultiArray<T, D2>, norm: Norm): Float {
         return when (norm) {
             Norm.Fro -> normFro(mat.data.getFloatArray(), mat.offset, mat.strides, mat.shape[0], mat.shape[1], 2)
             Norm.N1 -> norm1(mat.data.getFloatArray(), mat.offset, mat.strides, mat.shape[0], mat.shape[1])
@@ -63,6 +71,14 @@ internal object KELinAlgEx : LinAlgEx {
     }
 
     override fun norm(mat: MultiArray<Double, D2>, norm: Norm): Double {
+        return normDCommon(mat, norm)
+    }
+
+    override fun normCD(mat: MultiArray<ComplexDouble, D2>, norm: Norm): Double {
+        return normDCommon(mat, norm)
+    }
+
+    private fun <T : Any> normDCommon(mat: MultiArray<T, D2>, norm: Norm): Double {
         return when (norm) {
             Norm.Fro -> normFro(mat.data.getDoubleArray(), mat.offset, mat.strides, mat.shape[0], mat.shape[1], 2)
             Norm.N1 -> norm1(mat.data.getDoubleArray(), mat.offset, mat.strides, mat.shape[0], mat.shape[1])

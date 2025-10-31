@@ -35,7 +35,11 @@ public actual object DefaultLinAlgEx : LinAlgEx {
 
     actual override fun normF(mat: MultiArray<Float, D2>, norm: Norm): Float = ktLinAlgEx.normF(mat, norm)
 
+    actual override fun normCF(mat: MultiArray<ComplexFloat, D2>, norm: Norm): Float = ktLinAlgEx.normCF(mat, norm)
+
     actual override fun norm(mat: MultiArray<Double, D2>, norm: Norm): Double = ktLinAlgEx.norm(mat, norm)
+
+    actual override fun normCD(mat: MultiArray<ComplexDouble, D2>, norm: Norm): Double = ktLinAlgEx.normCD(mat, norm)
 
     actual override fun <T : Number> qr(mat: MultiArray<T, D2>): Pair<D2Array<Double>, D2Array<Double>> =
         ktLinAlgEx.qr(mat)

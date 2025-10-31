@@ -44,10 +44,21 @@ public interface LinAlgEx {
      * Returns norm of float matrix
      */
     public fun normF(mat: MultiArray<Float, D2>, norm: Norm = Norm.Fro): Float
+
+    /**
+     * Returns norm of complex float matrix
+     */
+    public fun normCF(mat: MultiArray<ComplexFloat, D2>, norm: Norm = Norm.Fro): Float
+
     /**
      * Returns norm of double matrix
      */
     public fun norm(mat: MultiArray<Double, D2>, norm: Norm = Norm.Fro): Double
+
+    /**
+     * Returns norm of complex double matrix
+     */
+    public fun normCD(mat: MultiArray<ComplexDouble, D2>, norm: Norm = Norm.Fro): Double
 
     /**
      * Returns QR decomposition of the numeric matrix

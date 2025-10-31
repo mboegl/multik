@@ -1,13 +1,17 @@
 package org.jetbrains.kotlinx.multik.openblas.linalg
 
 import org.jetbrains.kotlinx.multik.ndarray.complex.ComplexDouble
+import org.jetbrains.kotlinx.multik.ndarray.complex.ComplexDoubleArray
 import org.jetbrains.kotlinx.multik.ndarray.complex.ComplexFloat
+import org.jetbrains.kotlinx.multik.ndarray.complex.ComplexFloatArray
 
 internal actual object JniLinAlg {
     actual external fun pow(mat: FloatArray, n: Int, result: FloatArray)
     actual external fun pow(mat: DoubleArray, n: Int, result: DoubleArray)
     actual external fun norm(norm: Char, m: Int, n: Int, mat: FloatArray, lda: Int): Float
+    actual external fun norm(norm: Char, m: Int, n: Int, mat: ComplexFloatArray, lda: Int): Float
     actual external fun norm(norm: Char, m: Int, n: Int, mat: DoubleArray, lda: Int): Double
+    actual external fun norm(norm: Char, m: Int, n: Int, mat: ComplexDoubleArray, lda: Int): Double
 
     /**
      * @param n number of rows and columns of the matrix [mat]

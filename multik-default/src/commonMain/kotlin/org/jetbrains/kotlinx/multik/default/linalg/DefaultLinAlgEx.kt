@@ -24,7 +24,9 @@ public expect object DefaultLinAlgEx: LinAlgEx {
     override fun <D : Dim2> solveF(a: MultiArray<Float, D2>, b: MultiArray<Float, D>): NDArray<Float, D>
     override fun <T : Complex, D : Dim2> solveC(a: MultiArray<T, D2>, b: MultiArray<T, D>): NDArray<T, D>
     override fun normF(mat: MultiArray<Float, D2>, norm: Norm): Float
+    override fun normCF(mat: MultiArray<ComplexFloat, D2>, norm: Norm): Float
     override fun norm(mat: MultiArray<Double, D2>, norm: Norm): Double
+    override fun normCD(mat: MultiArray<ComplexDouble, D2>, norm: Norm): Double
     override fun <T : Number> qr(mat: MultiArray<T, D2>): Pair<D2Array<Double>, D2Array<Double>>
     override fun qrF(mat: MultiArray<Float, D2>): Pair<D2Array<Float>, D2Array<Float>>
     override fun <T : Complex> qrC(mat: MultiArray<T, D2>): Pair<D2Array<T>, D2Array<T>>
